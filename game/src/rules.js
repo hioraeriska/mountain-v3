@@ -20,7 +20,8 @@ export function choose(g,i){
   if(m.kind==="warden"){
     g.wardenMet=true; const w=g.foes.find(f=>f.warden);
     if(i===0){w.hp=0;hurt(g,2,"You fight the Stone Warden and win, bleeding")}
-    if(i===1){g.food=Math.max(0,g.food-2);w.hp=0;say(g,"Bribed with 2 food. The Warden steps aside forever.")}
+    if(i===1&&g.wardenBribeLocked){say(g,"The Warden smells the stolen Crampons. No bribe. Fight or sneak.")}
+    else if(i===1){g.food=Math.max(0,g.food-2);w.hp=0;say(g,"Bribed with 2 food. The Warden steps aside forever.")}
     if(i===2){g.torch=Math.max(0,g.torch-1);g.x=m.tx;g.y=m.ty;say(g,"You sneak past for 1 torch. The Warden waits on your way back.")}
   }
   if(m.kind==="climber"){
